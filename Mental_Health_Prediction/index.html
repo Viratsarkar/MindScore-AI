@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MindScore AI — AI-Powered Mental Health Score Prediction</title>
+<meta name="description" content="Enter your lifestyle, academic, and social-media habits to receive an AI-generated mental health score." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-row">
+    <a href="#home" class="brand" data-scroll="#home">
+      <span class="brand-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-4 4-6 6-6s3 2 4 4 2 4 4 4 4-2 6-6"/></svg>
+      </span>
+      <span class="brand-name">MindScore <span class="accent">AI</span></span>
+    </a>
+
+    <nav class="nav-desktop">
+      <a href="#home" data-scroll="#home">Home</a>
+      <a href="#assessment" data-scroll="#assessment">Assessment</a>
+      <a href="#about" data-scroll="#about">About</a>
+      <button class="btn btn-primary btn-sm" data-scroll="#assessment">Start Assessment</button>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+
+  <div class="nav-mobile" id="navMobile">
+    <a href="#home" data-scroll="#home">Home</a>
+    <a href="#assessment" data-scroll="#assessment">Assessment</a>
+    <a href="#about" data-scroll="#about">About</a>
+    <button class="btn btn-primary btn-sm" data-scroll="#assessment">Start Assessment</button>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy rise">
+        <span class="eyebrow">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+          AI-Powered Mental Health Score Prediction
+        </span>
+        <h1>Understand your mental wellness with AI</h1>
+        <p class="hero-desc">
+          Enter a few details about your daily habits, academic life, social media usage,
+          sleep, activity, and stress level to receive an AI-generated mental health score.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" data-scroll="#assessment">
+            Start Assessment
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <span class="hero-hint">Takes about 2 minutes</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="glow"></div>
+        <div class="ring-wrap breathe" id="heroRing"></div>
+        <div class="hero-logo-badge" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12c2-4 4-6 6-6s3 2 4 4 2 4 4 4 4-2 6-6" />
+            <path d="M2 16.5c2-3.2 4-4.8 6-4.8s3 1.6 4 3.2 2 3.2 4 3.2 4-1.6 6-4.8" opacity="0.55" />
+          </svg>
+        </div>
+        <span class="breathe-dot"></span>
+      </div>
+    </div>
+
+    <svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#FFFFFF" d="M0,32 C240,64 480,0 720,16 C960,32 1200,72 1440,40 L1440,80 L0,80 Z" />
+    </svg>
+  </section>
+
+  <section id="assessment" class="assessment-section">
+    <div class="wrap wrap-narrow">
+      <div class="section-head">
+        <span class="eyebrow">Assessment</span>
+        <h2>Mental Wellness Assessment</h2>
+        <p>A few honest answers is all it takes. Nothing you enter is stored.</p>
+      </div>
+
+      <div class="card">
+        <!-- FORM VIEW -->
+        <form id="assessmentForm" novalidate>
+
+          <section class="form-section">
+            <div class="section-heading">
+              <span class="section-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+              </span>
+              <h3>Personal Information</h3>
+            </div>
+            <div class="grid grid-3">
+              <div class="field">
+                <label class="field-label" for="age">Age</label>
+                <input class="field-input" type="number" id="age" name="age" min="10" max="100" step="1" placeholder="e.g. 22" />
+                <p class="field-error" id="err-age"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="gender">Gender</label>
+                <div class="select-wrap">
+                  <select class="field-input" id="gender" name="gender">
+                    <option value="" disabled selected>Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                  <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <p class="field-error" id="err-gender"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="countrySearch">Country</label>
+                <div class="country-select" id="countrySelect">
+                  <button type="button" class="field-input country-toggle" id="countryToggle">
+                    <span id="countryLabel">Select your country</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="country-panel" id="countryPanel" hidden>
+                    <div class="country-search">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      <input type="text" id="countrySearch" placeholder="Search countries..." autocomplete="off" />
+                    </div>
+                    <ul class="country-list" id="countryList"></ul>
+                  </div>
+                  <input type="hidden" id="country" name="country" />
+                </div>
+                <p class="field-error" id="err-country"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-heading">
+              <span class="section-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+              </span>
+              <h3>Academic Information</h3>
+            </div>
+            <div class="grid grid-2">
+              <div class="field">
+                <label class="field-label" for="academic_Level">Academic Level</label>
+                <div class="select-wrap">
+                  <select class="field-input" id="academic_Level" name="academic_Level">
+                    <option value="" disabled selected>Select academic level</option>
+                    <option>High School</option>
+                    <option>Undergraduate</option>
+                    <option>Graduate</option>
+                  </select>
+                  <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <p class="field-error" id="err-academic_Level"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="study_Hours">Study Hours / day</label>
+                <input class="field-input" type="number" id="study_Hours" name="study_Hours" min="0" max="24" step="0.5" placeholder="e.g. 6" />
+                <p class="field-error" id="err-study_Hours"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-heading">
+              <span class="section-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+              </span>
+              <h3>Social Media Habits</h3>
+            </div>
+            <div class="grid grid-2">
+              <div class="field">
+                <label class="field-label" for="most_Used_Platform">Most Used Platform</label>
+                <div class="select-wrap">
+                  <select class="field-input" id="most_Used_Platform" name="most_Used_Platform">
+                    <option value="" disabled selected>Select platform</option>
+                    <option>Facebook</option><option>LinkedIn</option><option>Instagram</option>
+                    <option>Snapchat</option><option>Twitter</option><option>YouTube</option>
+                    <option>TikTok</option><option>LINE</option><option>KakaoTalk</option>
+                    <option>VKontakte</option><option>WhatsApp</option><option>WeChat</option>
+                  </select>
+                  <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <p class="field-error" id="err-most_Used_Platform"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="purpose_Of_Use">Purpose of Use</label>
+                <div class="select-wrap">
+                  <select class="field-input" id="purpose_Of_Use" name="purpose_Of_Use">
+                    <option value="" disabled selected>Select purpose</option>
+                    <option>Networking</option><option>Education</option>
+                    <option>Entertainment</option><option>News</option>
+                  </select>
+                  <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <p class="field-error" id="err-purpose_Of_Use"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="avg_Daily_Usage_Hours">Average Daily Usage (hrs)</label>
+                <input class="field-input" type="number" id="avg_Daily_Usage_Hours" name="avg_Daily_Usage_Hours" min="0" max="24" step="0.5" placeholder="e.g. 4.5" />
+                <p class="field-error" id="err-avg_Daily_Usage_Hours"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="daily_Unlocks">Daily Phone Unlocks</label>
+                <input class="field-input" type="number" id="daily_Unlocks" name="daily_Unlocks" min="0" step="1" placeholder="e.g. 50" />
+                <p class="field-error" id="err-daily_Unlocks"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-heading">
+              <span class="section-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+              </span>
+              <h3>Lifestyle & Wellness</h3>
+            </div>
+            <div class="grid grid-3">
+              <div class="field">
+                <label class="field-label" for="physical_Activity_Hours">Physical Activity (hrs)</label>
+                <input class="field-input" type="number" id="physical_Activity_Hours" name="physical_Activity_Hours" min="0" max="24" step="0.5" placeholder="e.g. 1.5" />
+                <p class="field-error" id="err-physical_Activity_Hours"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="sleep_Hours_Per_Night">Sleep Hours / night</label>
+                <input class="field-input" type="number" id="sleep_Hours_Per_Night" name="sleep_Hours_Per_Night" min="0" max="24" step="0.5" placeholder="e.g. 7" />
+                <p class="field-error" id="err-sleep_Hours_Per_Night"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="stress_Level">Stress Level</label>
+                <div class="select-wrap">
+                  <select class="field-input" id="stress_Level" name="stress_Level">
+                    <option value="" disabled selected>Select stress level</option>
+                    <option>Low</option><option>Medium</option><option>High</option><option>Very High</option>
+                  </select>
+                  <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <p class="field-error" id="err-stress_Level"></p>
+              </div>
+            </div>
+          </section>
+
+          <div class="api-error" id="apiError" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="apiErrorText"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="submitBtn">
+            <span id="submitLabel">Predict Mental Health Score</span>
+          </button>
+        </form>
+
+        <!-- RESULT VIEW -->
+        <div class="result-view" id="resultView" hidden>
+          <span class="eyebrow center">Your Predicted Mental Health Score</span>
+          <div class="result-ring-wrap" id="resultRing"></div>
+          <p class="result-note">
+            This is a machine-learning prediction based on the information provided.
+            It is not a medical diagnosis.
+          </p>
+          <div class="result-actions">
+            <button class="btn btn-primary btn-sm" id="btnRetake">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 2-9.5L1 10"/></svg>
+              Take Assessment Again
+            </button>
+            <button class="btn btn-outline btn-sm" id="btnBack">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              Back to Form
+            </button>
+            <button class="btn btn-outline btn-sm" id="btnDownload">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Result
+            </button>
+            <button class="btn btn-outline btn-sm" id="btnShare">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+              Share Result
+            </button>
+          </div>
+          <p class="disclaimer">
+            This tool is for educational and informational purposes only. The predicted score
+            is generated by a machine-learning model and should not be considered a medical
+            diagnosis or professional mental-health assessment.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="about" class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-4 4-6 6-6s3 2 4 4 2 4 4 4 4-2 6-6"/></svg>
+        </span>
+        <span class="brand-name">MindScore <span class="accent">AI</span></span>
+      </div>
+      <p>An AI-powered wellness assessment that estimates a mental health score from your daily habits. Built for reflection, not diagnosis.</p>
+    </div>
+    <div class="footer-about">
+      <h4>About this tool</h4>
+      <p>MindScore AI uses a trained machine-learning model to estimate a score from lifestyle, academic, and social-media inputs. It does not diagnose depression, anxiety, or any other medical condition, and the prediction should not be treated as medically authoritative.</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span id="footerYear"></span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
